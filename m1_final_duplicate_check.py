@@ -1,23 +1,20 @@
 import duckdb
-
 con = duckdb.connect("tomato_ads.duckdb")
-
 result = con.execute("""
-SELECT *
-FROM orders_clean
-WHERE order_id IN (
-    'O0657796',
-    'O0258968',
-    'O0727467',
-    'O0088332',
-    'O0008197'
-)
+SELECT
+    order_id,
+    COUNT(*) AS duplicate_count
+FROM orders_final_clean
+GROUP BY order_id
+HAVING COUNT(*) > 1
 ORDER BY order_id;
 """).fetchall()
-
-print("Duplicate Order Details:")
-
-for row in result:
-    print(row)
-
+print("FINAL CLEANED TABLE DUPLICATE CHECK")
+print("-----------------------------------")
+if len(result) == 0:
+    print("PASS: No duplicate order IDs found.")
+else:
+    print("FAIL: Duplicate order IDs found.")
+    for row in result:
+        print(row)
 con.close()
