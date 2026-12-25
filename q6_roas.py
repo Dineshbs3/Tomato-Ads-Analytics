@@ -14,7 +14,7 @@ WITH RankedOrders AS (
             ORDER BY c.click_ts DESC
         ) AS rn
     FROM ad_clicks c
-    JOIN orders o
+    JOIN orders_final_clean o
         ON c.customer_id = o.customer_id
         AND c.restaurant_id = o.restaurant_id
     WHERE o.order_ts > c.click_ts

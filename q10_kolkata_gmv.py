@@ -8,7 +8,7 @@ WITH WeeklyGMV AS (
     SELECT
         DATE_TRUNC('week', order_ts) AS week,
         SUM(items_value_inr) AS weekly_gmv
-    FROM orders
+    FROM orders_final_clean
     WHERE city = 'Kolkata'
       AND status = 'delivered'
     GROUP BY week
@@ -36,3 +36,4 @@ print("Lowest Week GMV:", result[2])
 print("GMV Fall:", result[3])
 
 con.close()
+

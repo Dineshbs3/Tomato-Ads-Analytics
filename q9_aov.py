@@ -48,7 +48,7 @@ AOV_Results AS (
         ) AS after_orders
 
     FROM LaunchDates l
-    JOIN orders o
+    JOIN orders_final_clean o
         ON l.restaurant_id = o.restaurant_id
 
     WHERE o.status = 'delivered'
@@ -76,3 +76,4 @@ print("After Boost AOV:", result[1])
 print("AOV Difference:", result[2])
 
 con.close()
+

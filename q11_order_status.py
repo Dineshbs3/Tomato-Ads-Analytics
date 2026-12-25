@@ -27,7 +27,7 @@ SELECT
         * 100.0 / COUNT(*), 2
     ) AS payment_failed_share
 
-FROM orders;
+FROM orders_final_clean;
 """).fetchone()
 
 print("Total Orders:", result[0])
@@ -37,3 +37,4 @@ print("Cancellation Share:", result[3], "%")
 print("Payment Failed Share:", result[4], "%")
 
 con.close()
+

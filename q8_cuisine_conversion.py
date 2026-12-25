@@ -25,7 +25,7 @@ WITH ClickOrders AS (
     JOIN restaurants r
         ON c.restaurant_id = r.restaurant_id
 
-    LEFT JOIN orders o
+    LEFT JOIN orders_final_clean o
         ON c.customer_id = o.customer_id
         AND c.restaurant_id = o.restaurant_id
         AND o.order_ts > c.click_ts
@@ -73,3 +73,4 @@ if result:
 
 # Step 5: Close database
 con.close()
+
