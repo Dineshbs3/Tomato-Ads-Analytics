@@ -95,3 +95,17 @@ Attributes:
 - Fact Ad Clicks -> Dim Date
 - Fact Ad Impressions -> Dim Date
 - Fact Sessions -> Dim Date
+## 10. Data Quality Findings
+### Initial Data Quality Issues
+- Original orders table contained 813,135 rows.
+- Identified 1,200 duplicate order_id records initially.
+- Removed 1,195 exact duplicate rows.
+- Investigated and resolved 5 remaining duplicate order_id groups.
+- Initially identified 400 missing customer_id values.
+### Final Cleaned Orders
+- Final cleaned table: orders_final_clean.
+- Final row count: 811,935.
+- Duplicate order_id values: 0.
+- Missing customer_id values: 397.
+- Missing customer IDs were retained as NULL and were not replaced with guessed values.
+- Original orders table was preserved.
