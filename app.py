@@ -65,17 +65,24 @@ Generate the correct DuckDB SQL query:
 """
         try:
             with st.spinner("AI is generating SQL..."):
+                api_key = st.secrets["GROQ_API_KEY"]
                 response = requests.post(
-                    "http://localhost:11434/api/generate",
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json"
+                    },
                     json={
-                        "model": "qwen2.5:1.5b",
-                        "prompt": prompt,
-                        "stream": False
+                        "model": "openai/gpt-oss-20b",
+                        "messages": [
+                            {"role": "user", "content": prompt}
+                        ],
+                        "temperature": 0
                     },
                     timeout=180
                 )
                 response.raise_for_status()
-                sql = response.json()["response"].strip()
+                sql = response.json()["choices"][0]["message"]["content"].strip()
                 sql = re.sub(
                     r"```sql|```",
                     "",
