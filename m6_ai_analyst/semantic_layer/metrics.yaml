@@ -1,0 +1,38 @@
+#Semantic Layer → AI Agent → Read-only SQL → Answer + Chart + SQL → 20-question accuracy testing.
+metrics:
+  gmv:
+    description: "Total value of delivered orders, excluding delivery fee and discount."
+    table: fact_orders
+    formula: "SUM(items_value_inr)"
+    filters:
+      - "status = 'delivered'"
+
+  ad_spend:
+    description: "Total amount spent on ad clicks."
+    table: fact_ad_clicks
+    formula: "SUM(cost_inr)"
+
+  ctr:
+    description: "Click-through rate using total impressions."
+    formula: "clicks / impressions"
+    numerator: "COUNT(fact_ad_clicks.click_id)"
+    denominator: "SUM(fact_ad_impressions.impressions)"
+
+  conversion_rate:
+    description: "Share of ad clicks that resulted in attributed delivered orders."
+    formula: "attributed_delivered_orders / clicks"
+    attribution_window_days: 7
+    attribution_method: "last_click"
+
+  roas:
+    description: "Attributed delivered order revenue divided by ad spend."
+    formula: "attributed_revenue / ad_spend"
+    attribution_window_days: 7
+    attribution_method: "last_click"
+    revenue_column: "items_value_inr"
+    revenue_filter: "status = 'delivered'"
+
+definitions:
+  revenue: "Delivered orders items_value_inr; excludes delivery fee and discount."
+  attribution: "Same customer and restaurant, latest eligible ad click within 7 days before a delivered order."
+  week: "Calendar week."

@@ -1,0 +1,22 @@
+test_questions = [
+    "Which city has the highest number of delivered orders?",
+    "Which city has the lowest number of delivered orders?",
+    "How many total orders are there?",
+    "How many delivered orders are there?",
+    "How many cancelled orders are there?",
+    "Which platform has the highest delivered orders?",
+    "Which platform has the lowest delivered orders?",
+    "Which restaurant has the highest delivered orders?",
+    "Which restaurant has the lowest delivered orders?",
+    "What is the total GMV from delivered orders?",
+    "What is the average order value?",
+    "Which payment method is most used?",
+    "Which city has the highest GMV?",
+    "How many unique customers placed orders?",
+    "What is the total delivery fee from delivered orders?",
+    "What is the total discount given on delivered orders?",
+    "Which app version has the most orders?",
+    "How many orders were placed in each city?",
+    "How many delivered orders were placed on each platform?",
+    "What is the daily delivered order trend?"
+]

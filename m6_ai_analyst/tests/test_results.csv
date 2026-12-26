@@ -1,0 +1,363 @@
+question_id,question,generated_sql,execution_status,answer
+1,Which city has the highest number of delivered orders?,"SELECT city, COUNT(DISTINCT customer_id) AS unique_customers, SUM(items_value_inr) AS GMV
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY city
+ORDER BY GMV DESC
+LIMIT 1;",Executed,"  city  unique_customers        GMV
+Jaipur             20770 54881510.0"
+2,Which city has the lowest number of delivered orders?,"SELECT city
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY city
+ORDER BY COUNT(DISTINCT customer_id) ASC;",Executed,"     city
+   Bombay
+Bangalore
+ Calcutta
+New Delhi
+   Mumbai
+  Kolkata
+    Delhi
+     Pune
+Hyderabad
+Bengaluru
+  Chennai
+Ahmedabad
+   Jaipur"
+3,How many total orders are there?,"SELECT COUNT(DISTINCT order_id) AS total_orders
+FROM fact_orders
+WHERE status = 'delivered';",Executed," total_orders
+       766975"
+4,How many delivered orders are there?,"SELECT 
+    COUNT(DISTINCT customer_id) AS unique_customers, 
+    SUM(items_value_inr) AS total_gmv, 
+    AVG(items_value_inr) AS avg_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered';",Executed," unique_customers   total_gmv  avg_order_value
+           183445 440228493.0       573.980238"
+5,How many cancelled orders are there?,"SELECT COUNT(DISTINCT order_id) AS cancelled_orders
+FROM fact_orders
+WHERE status = 'cancelled';",Executed," cancelled_orders
+            32060"
+6,Which platform has the highest delivered orders?,"SELECT 
+    platform,
+    COUNT(DISTINCT customer_id) AS unique_customers,
+    SUM(items_value_inr) AS GMV,
+    AVG(items_value_inr) AS average_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered'
+GROUP BY 
+    platform
+ORDER BY 
+    unique_customers DESC, GMV DESC, average_order_value DESC;",Executed,"platform  unique_customers         GMV  average_order_value
+ android            151406 245957135.0           574.080051
+     ios            122853 155459020.0           574.206776
+     web             50589  38812338.0           572.444920"
+7,Which platform has the lowest delivered orders?,"SELECT platform, COUNT(DISTINCT customer_id) AS unique_customers, 
+       SUM(items_value_inr) AS GMV, 
+       AVG(items_value_inr) AS average_order_value
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY platform
+ORDER BY unique_customers ASC;",Executed,"platform  unique_customers         GMV  average_order_value
+     web             50589  38812338.0           572.444920
+     ios            122853 155459020.0           574.206776
+ android            151406 245957135.0           574.080051"
+8,Which restaurant has the highest delivered orders?,"SELECT 
+    restaurant_id, 
+    COUNT(DISTINCT customer_id) AS unique_customers, 
+    SUM(items_value_inr) AS GMV, 
+    AVG(items_value_inr) AS average_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered'
+GROUP BY 
+    restaurant_id
+ORDER BY 
+    unique_customers DESC
+LIMIT 1;",Executed,"restaurant_id  unique_customers       GMV  average_order_value
+      RJAI066              3369 3522617.0           868.495316"
+9,Which restaurant has the lowest delivered orders?,"SELECT 
+    restaurant_id, 
+    COUNT(DISTINCT customer_id) AS unique_customers, 
+    SUM(items_value_inr) AS GMV, 
+    AVG(items_value_inr) AS average_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered'
+GROUP BY 
+    restaurant_id
+ORDER BY 
+    unique_customers LIMIT 1;",Executed,"restaurant_id  unique_customers     GMV  average_order_value
+      RDEL117               107 52322.0           484.462963"
+10,What is the total GMV from delivered orders?,"SELECT SUM(items_value_inr) AS total_gmv
+FROM fact_orders
+WHERE status = 'delivered';",Executed,"  total_gmv
+440228493.0"
+11,What is the average order value?,"SELECT AVG(items_value_inr) AS average_order_value
+FROM fact_orders
+WHERE status = 'delivered';",Executed," average_order_value
+          573.980238"
+12,Which payment method is most used?,"SELECT payment_method, COUNT(DISTINCT customer_id) AS unique_customers, SUM(items_value_inr) AS GMV, AVG(items_value_inr) AS avg_order_value
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY payment_method
+ORDER BY GMV DESC;",Executed,"payment_method  unique_customers         GMV  avg_order_value
+           UPI            162932 299532115.0       574.301498
+          card             66417  55971995.0       572.990408
+           COD             60550  49404018.0       573.425159
+        wallet             47214  35320365.0       573.606032"
+13,Which city has the highest GMV?,"SELECT city, SUM(items_value_inr) AS GMV
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY city
+ORDER BY GMV DESC
+LIMIT 1;",Executed,"  city        GMV
+Jaipur 54881510.0"
+14,How many unique customers placed orders?,"SELECT COUNT(DISTINCT customer_id) AS unique_customers
+FROM fact_orders
+WHERE status = 'delivered';",Executed," unique_customers
+           183445"
+15,What is the total delivery fee from delivered orders?,"SELECT 
+    SUM(delivery_fee_inr) AS total_delivery_fee
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered';",Executed," total_delivery_fee
+         12590810.0"
+16,What is the total discount given on delivered orders?,"SELECT 
+    SUM(discount_inr) AS total_discount_given
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered';",Executed," total_discount_given
+           14672906.0"
+17,Which app version has the most orders?,"SELECT app_version, COUNT(DISTINCT customer_id) AS unique_customers, 
+       SUM(items_value_inr) AS GMV, 
+       AVG(items_value_inr) AS average_order_value
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY app_version
+ORDER BY unique_customers DESC;",Executed,"app_version  unique_customers         GMV  average_order_value
+      7.3.2            125091 160148248.0           574.529046
+      7.3.4            122853 155459020.0           574.206776
+      7.3.5             87962  85209154.0           573.293283
+        web             50589  38812338.0           572.444920
+      7.4.0               681    397428.0           559.757746
+      7.4.1               348    202305.0           579.670487"
+18,How many orders were placed in each city?,"SELECT city, COUNT(*) AS total_orders FROM fact_orders GROUP BY city ORDER BY total_orders DESC",Executed,Jaipur: 96904; Chennai: 94279; Ahmedabad: 93005; Bengaluru: 90952; Hyderabad: 89421; Delhi: 87818; Pune: 87751; Kolkata: 87383; Mumbai: 84055; New Delhi: 102; Calcutta: 100; Bangalore: 84; Bombay: 81
+19,How many delivered orders were placed on each platform?,"SELECT 
+    platform, 
+    COUNT(DISTINCT customer_id) AS delivered_orders, 
+    SUM(items_value_inr) AS total_gmv, 
+    AVG(items_value_inr) AS average_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered'
+GROUP BY 
+    platform;",Executed,"platform  delivered_orders   total_gmv  average_order_value
+     web             50589  38812338.0           572.444920
+ android            151406 245957135.0           574.080051
+     ios            122853 155459020.0           574.206776"
+20,What is the daily delivered order trend?,"SELECT 
+    DATE(order_ts) AS order_day, 
+    COUNT(DISTINCT customer_id) AS unique_customers, 
+    SUM(items_value_inr) AS daily_gmv, 
+    AVG(items_value_inr) AS average_order_value
+FROM 
+    fact_orders
+WHERE 
+    status = 'delivered'
+GROUP BY 
+    DATE(order_ts)
+ORDER BY 
+    order_day;",Executed," order_day  unique_customers  daily_gmv  average_order_value
+2026-04-06              3696  2141920.0           567.245763
+2026-04-07              3454  1985899.0           564.496589
+2026-04-08              3459  2005442.0           568.758366
+2026-04-09              3723  2159365.0           566.465110
+2026-04-10              4243  2537529.0           580.006629
+2026-04-11              4779  2815032.0           573.443064
+2026-04-12              4580  2727439.0           579.320093
+2026-04-13              3684  2154477.0           572.694577
+2026-04-14              3507  2036193.0           568.927913
+2026-04-15              3437  2006446.0           574.090415
+2026-04-16              3815  2261261.0           579.959220
+2026-04-17              4303  2543779.0           574.346128
+2026-04-18              4678  2768752.0           575.026376
+2026-04-19              4638  2756094.0           578.403778
+2026-04-20              3726  2197558.0           578.152591
+2026-04-21              3532  2089731.0           578.392195
+2026-04-22              3547  2126475.0           588.236515
+2026-04-23              3685  2209142.0           585.048199
+2026-04-24              4295  2506899.0           570.657637
+2026-04-25              4647  2703142.0           563.977050
+2026-04-26              4510  2687113.0           579.994172
+2026-04-27              3667  2153297.0           575.901845
+2026-04-28              3443  2022063.0           574.776293
+2026-04-29              3535  2055369.0           569.827835
+2026-04-30              3705  2189023.0           578.647370
+2026-05-01              4154  2453300.0           575.892019
+2026-05-02              4702  2761217.0           573.104400
+2026-05-03              4532  2665648.0           572.641890
+2026-05-04              3842  2246516.0           569.892440
+2026-05-05              3458  2010747.0           569.616714
+2026-05-06              3604  2138811.0           579.623577
+2026-05-07              3663  2106077.0           564.631903
+2026-05-08              4258  2495295.0           572.578017
+2026-05-09              4779  2873967.0           583.309722
+2026-05-10              4689  2741824.0           568.371476
+2026-05-11              3641  2097017.0           565.996491
+2026-05-12              3427  2031753.0           580.335047
+2026-05-13              3606  2163230.0           585.606389
+2026-05-14              3701  2205375.0           582.815803
+2026-05-15              4289  2524856.0           576.188042
+2026-05-16              4820  2755392.0           555.634604
+2026-05-17              4741  2822767.0           578.554417
+2026-05-18              3543  2097681.0           578.351530
+2026-05-19              3610  2086573.0           565.773590
+2026-05-20              3555  2062339.0           568.607389
+2026-05-21              3764  2194303.0           571.433073
+2026-05-22              4218  2458470.0           569.617702
+2026-05-23              4849  2871188.0           575.273092
+2026-05-24              4619  2711682.0           571.241205
+2026-05-25              3563  2085986.0           571.190033
+2026-05-26              3539  2047763.0           568.034119
+2026-05-27              3530  2104362.0           582.280576
+2026-05-28              3745  2249527.0           591.202891
+2026-05-29              4298  2500460.0           567.512483
+2026-05-30              4781  2873748.0           583.502132
+2026-05-31              4658  2664622.0           558.855285
+2026-06-01              3730  2219111.0           582.749737
+2026-06-02              3569  2090789.0           574.077155
+2026-06-03              3602  2140016.0           582.951784
+2026-06-04              3651  2144923.0           574.584249
+2026-06-05              4278  2529744.0           575.464968
+2026-06-06              4883  2878516.0           573.638103
+2026-06-07              4721  2834133.0           583.395019
+2026-06-08              3704  2209700.0           585.041038
+2026-06-09              3611  2101166.0           570.813909
+2026-06-10              3448  1995969.0           567.520330
+2026-06-11              3735  2172490.0           567.526123
+2026-06-12              4395  2632045.0           582.568614
+2026-06-13              4798  2824883.0           573.231128
+2026-06-14              4621  2783599.0           583.563732
+2026-06-15              3851  2316302.0           587.893909
+2026-06-16              3650  2130596.0           571.818572
+2026-06-17              3655  2082522.0           558.466613
+2026-06-18              3746  2216914.0           578.677630
+2026-06-19              4305  2523733.0           570.335141
+2026-06-20              4777  2803423.0           569.685633
+2026-06-21              4626  2743309.0           575.962419
+2026-06-22              3730  2232967.0           583.172369
+2026-06-23              3582  2124731.0           580.369025
+2026-06-24              3562  2098259.0           576.286460
+2026-06-25              3784  2220224.0           574.443467
+2026-06-26              4338  2511175.0           563.043722
+2026-06-27              5292  3116199.0           571.360286
+2026-06-28              4727  2806552.0           575.466885
+2026-06-29              3782  2244009.0           580.597413
+2026-06-30              3696  2262538.0           600.461253
+2026-07-01              3588  2106134.0           572.785967
+2026-07-02              3804  2218932.0           573.219323
+2026-07-03              4427  2582597.0           569.732407
+2026-07-04              4812  2846925.0           575.485143
+2026-07-05              4728  2803193.0           577.620647
+2026-07-06              3793  2209183.0           571.882734
+2026-07-07              3633  2092407.0           561.870838
+2026-07-08              3638  2136983.0           575.076157
+2026-07-09              3809  2243804.0           576.665125
+2026-07-10              4285  2487340.0           566.205327
+2026-07-11              5049  2931969.0           564.708975
+2026-07-12              4782  2821547.0           573.135690
+2026-07-13              3812  2191100.0           562.541720
+2026-07-14              3648  2148948.0           578.140436
+2026-07-15              3607  2090257.0           568.777415
+2026-07-16              3802  2253613.0           579.632973
+2026-07-17              4319  2538668.0           572.933424
+2026-07-18              4876  2950476.0           588.564931
+2026-07-19              4674  2723282.0           566.053211
+2026-07-20              3727  2188864.0           574.806723
+2026-07-21              3699  2175245.0           576.071239
+2026-07-22              3636  2148101.0           578.223688
+2026-07-23              3770  2208640.0           574.717668
+2026-07-24              4394  2584335.0           574.296667
+2026-07-25              4799  2784338.0           564.316579
+2026-07-26              4729  2824912.0           579.350287
+2026-07-27              3904  2233375.0           560.445420
+2026-07-28              3499  2083278.0           584.042052
+2026-07-29              3518  2043769.0           568.345106
+2026-07-30              3842  2236003.0           569.537188
+2026-07-31              4393  2574863.0           571.556715
+2026-08-01              5006  2932716.0           569.459417
+2026-08-02              4847  2847297.0           573.242802
+2026-08-03              3731  2201411.0           576.285602
+2026-08-04              3746  2169716.0           567.542767
+2026-08-05              3559  2066626.0           569.161663
+2026-08-06              3828  2247186.0           575.022006
+2026-08-07              4469  2681872.0           585.178268
+2026-08-08              5113  3041618.0           577.376234
+2026-08-09              4664  2733018.0           570.091364
+2026-08-10              3841  2232740.0           566.829144
+2026-08-11              3681  2113107.0           564.247530
+2026-08-12              3659  2126870.0           569.748192
+2026-08-13              3841  2272327.0           579.379653
+2026-08-14              4424  2618235.0           577.849261
+2026-08-15              6549  3909262.0           572.282535
+2026-08-16              4927  2885928.0           570.454240
+2026-08-17              3794  2196785.0           566.327662
+2026-08-18              3589  2116509.0           576.548352
+2026-08-19              3711  2168832.0           571.346681
+2026-08-20              3819  2263283.0           580.328974
+2026-08-21              4466  2638505.0           575.715688
+2026-08-22              4913  2910756.0           576.159145
+2026-08-23              4993  2954716.0           575.183181
+2026-08-24              3777  2184937.0           566.486129
+2026-08-25              3583  2099730.0           574.324398
+2026-08-26              3583  2093289.0           573.975596
+2026-08-27              3729  2171703.0           571.500789
+2026-08-28              5161  3116430.0           584.367148
+2026-08-29              4752  2834403.0           579.158766
+2026-08-30              4854  2863630.0           574.910661
+2026-08-31              3759  2197902.0           573.266041
+2026-09-01              3711  2160707.0           568.158559
+2026-09-02              3628  2146677.0           577.063710
+2026-09-03              3964  2352131.0           582.354791
+2026-09-04              4341  2577930.0           578.140839
+2026-09-05              5063  3003521.0           574.726560
+2026-09-06              4808  2806828.0           568.990067
+2026-09-07              3905  2304637.0           577.748057
+2026-09-08              3756  2226987.0           577.238725
+2026-09-09              3622  2085483.0           565.324749
+2026-09-10              3842  2249363.0           569.747467
+2026-09-11              4492  2684596.0           582.215571
+2026-09-12              5173  3096092.0           582.738942
+2026-09-13              4708  2731245.0           563.840834
+2026-09-14              4490  2607626.0           563.689148
+2026-09-15              3640  2132130.0           572.691378
+2026-09-16              3670  2143295.0           571.697786
+2026-09-17              3879  2255656.0           567.460629
+2026-09-18              4339  2523098.0           567.370812
+2026-09-19              4961  2931614.0           576.521927
+2026-09-20              4814  2863542.0           578.259693
+2026-09-21              3792  2238043.0           578.305685
+2026-09-22              3703  2191834.0           579.543628
+2026-09-23              3646  2140928.0           571.981833
+2026-09-24              3925  2336427.0           582.359671
+2026-09-25              4489  2626697.0           568.303116
+2026-09-26              4864  2891712.0           577.188024
+2026-09-27              4709  2784386.0           575.524184
+2026-09-28              3709  2136229.0           560.984506
+2026-09-29              3668  2132988.0           568.796800
+2026-09-30              3653  2159933.0           580.159280
+2026-10-01              3893  2267084.0           571.197783
+2026-10-02              4405  2552212.0           564.523778
+2026-10-03              4896  2893880.0           575.209700
+2026-10-04              4623  2706089.0           569.583035"
