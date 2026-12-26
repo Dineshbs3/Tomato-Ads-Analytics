@@ -1,38 +1,48 @@
 ﻿import requests
 import re
 from m6_ai_analyst.sql_engine import run_read_only_query
-question = input("\nAsk your business question: ")
+question = input("\nAsk your business question: ").strip()
 prompt = f"""
-You are a DuckDB SQL expert.
+You are an expert DuckDB SQL analyst.
 Database table: fact_orders
 Columns:
 order_id, restaurant_id, customer_id, city, order_ts,
 platform, app_version, payment_method, items_value_inr,
 delivery_fee_inr, discount_inr, status
-Generate only one valid DuckDB SELECT SQL query.
-
-IMPORTANT SQL RULES:
-Example:
-Question: Which city has the highest number of delivered orders?
-
-SQL:
-SELECT city, COUNT(*) AS delivered_orders
+Generate exactly ONE DuckDB SELECT query.
+STRICT BUSINESS RULES:
+1. Total number of orders:
+SELECT COUNT(DISTINCT order_id) AS total_orders
+FROM fact_orders;
+2. Number of delivered orders:
+SELECT COUNT(DISTINCT order_id) AS delivered_orders
+FROM fact_orders
+WHERE status = 'delivered';
+3. Number of cancelled orders:
+SELECT COUNT(DISTINCT order_id) AS cancelled_orders
+FROM fact_orders
+WHERE status = 'cancelled';
+4. City with highest delivered orders:
+SELECT city, COUNT(DISTINCT order_id) AS delivered_orders
 FROM fact_orders
 WHERE status = 'delivered'
 GROUP BY city
 ORDER BY delivered_orders DESC
 LIMIT 1;
-
-The SELECT statement must include the COUNT(*) result.
-1. Generate SQL based only on the user's question.
-2. For city-wise order count, SELECT city, COUNT(*) AS order_count.
-3. For city-wise delivered order count, SELECT city, COUNT(*) AS delivered_orders and add WHERE status = 'delivered'.
-4. Use GROUP BY city when counting by city.
-5. Do not SELECT unnecessary columns.
-6. Do not use SELECT *.
-7. Never mix COUNT(*) with individual columns unless they are grouped.
-8. Do not add delivered filter unless the user asks for delivered orders.
-9. Return only SQL. No explanation or markdown.
+5. City with lowest delivered orders:
+SELECT city, COUNT(DISTINCT order_id) AS delivered_orders
+FROM fact_orders
+WHERE status = 'delivered'
+GROUP BY city
+ORDER BY delivered_orders ASC
+LIMIT 1;
+6. For city-wise order counts, use COUNT(DISTINCT order_id).
+7. Use status filters only when the question asks for a specific order status.
+8. Do not count customers when the question asks for orders.
+9. Do not calculate GMV or revenue unless explicitly requested.
+10. Do not return all cities when the question asks for highest or lowest.
+11. Use only the fact_orders table and listed columns.
+12. Return SQL only. No markdown or explanation.
 Business question: {question}
 SQL:
 """
